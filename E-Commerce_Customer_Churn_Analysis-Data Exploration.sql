@@ -62,15 +62,16 @@ AND SUM(OrderCount) > 500;
 
 # Categorize customers based on their distance from the warehouse to home such as 'Very Close Distance' for distances <=5km, 'Close Distance' for <=10km, 'Moderate Distance' for <=15km, and 'Far Distance' for >15km. Then, display the churn status breakdown for each distance category. 
 SELECT 
-	CASE
-		WHEN WarehouseToHome<=5 THEN 'Very close distance'
-        WHEN WarehouseToHome<=10 THEN 'Close distance'
-        WHEN WarehouseToHome<=15 THEN 'Moderate distance'
-        ELSE 'Far distance'
-        END AS DistanceCategory,
-		COUNT(*) AS TotalCustomers
-        FROM customer_churn
-        GROUP BY DistanceCategory;
+    CASE
+        WHEN WarehouseToHome <= 5 THEN 'Very Close Distance'
+        WHEN WarehouseToHome <= 10 THEN 'Close Distance'
+        WHEN WarehouseToHome <= 15 THEN 'Moderate Distance'
+        ELSE 'Far Distance'
+    END AS DistanceCategory,
+    ChurnStatus,
+    COUNT(*) AS TotalCustomers
+FROM customer_churn
+GROUP BY DistanceCategory, ChurnStatus;
         
 #List the customer’s order details who are married, live in City Tier-1, and their 
 #order counts are more than the average number of orders placed by all 
